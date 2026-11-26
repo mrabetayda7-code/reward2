@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحفيز التلاميذ - مدرسة المثنى بن حارثة النموذجية للبنين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #03082b;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(30, 80, 255, 0.35) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(138, 43, 226, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.25) 0%, transparent 50%),
+                linear-gradient(180deg, #050b2e 0%, #03061c 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism effects */
+        .glass-panel {
+            background: rgba(13, 23, 68, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(80, 150, 255, 0.3);
+            box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 140, 255, 0.15) inset;
+        }
+
+        .glass-card {
+            background: rgba(18, 30, 82, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(100, 180, 255, 0.25);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 12px 28px rgba(0, 120, 255, 0.35), 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* Qatari Maroon Accent */
+        .qatar-maroon {
+            background: linear-gradient(135deg, #8A1538 0%, #5d0c24 100%);
+        }
+
+        /* Glowing text & items */
+        .neon-glow-yellow {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(255, 180, 0, 0.4);
+        }
+
+        .neon-glow-blue {
+            text-shadow: 0 0 10px rgba(0, 200, 255, 0.8), 0 0 25px rgba(0, 150, 255, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(8, 14, 44, 0.8);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 162, 255, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 162, 255, 0.8);
+        }
+
+        /* Star Animation Burst */
+        @keyframes starPop {
+            0% { transform: scale(0.6) rotate(-20deg); opacity: 0; }
+            60% { transform: scale(1.3) rotate(15deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .animate-star-pop {
+            animation: starPop 0.35s ease-out forwards;
+        }
+
+        /* Floating particles effect in background */
+        .floating-star {
+            position: absolute;
+            pointer-events: none;
+            color: rgba(255, 220, 100, 0.4);
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(30deg); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen pb-16">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <i class="fas fa-star floating-star text-2xl" style="top: 15%; right: 12%; animation-delay: 0s;"></i>
+        <i class="fas fa-star floating-star text-sm" style="top: 35%; right: 28%; animation-delay: 1.5s;"></i>
+        <i class="fas fa-star floating-star text-xl" style="top: 65%; right: 8%; animation-delay: 3s;"></i>
+        <i class="fas fa-star floating-star text-base" style="top: 20%; left: 15%; animation-delay: 2s;"></i>
+        <i class="fas fa-star floating-star text-2xl" style="top: 75%; left: 22%; animation-delay: 4.5s;"></i>
+        <i class="fas fa-sparkles floating-star text-lg text-cyan-300" style="top: 85%; right: 40%; animation-delay: 1s;"></i>
+    </div>
+
+    <header class="w-full bg-[#070e33]/90 backdrop-blur-md border-b border-blue-500/30 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- Logo & Official Identity -->
+                <div class="flex items-center gap-4">
+                    <div class="relative group">
+                        <!-- Qatar Ministry Logo SVG reproduction / Emblem with maroon and golden ring -->
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-amber-400 p-0.5 bg-white shadow-lg shadow-amber-400/20 flex items-center justify-center overflow-hidden">
+                            <svg class="w-full h-full" viewBox="0 0 200 200">
+                                <!-- Outer maroon ring -->
+                                <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#8A1538" stroke-width="8"/>
+                                <path d="M 12 100 A 88 88 0 0 0 188 100 Z" fill="#8A1538" />
+                                <circle cx="100" cy="100" r="62" fill="#fedc56" stroke="#ffffff" stroke-width="3"/>
+                                <!-- Palm tree -->
+                                <path d="M 120 70 Q 125 50 140 45 M 120 70 Q 130 65 145 68 M 120 70 Q 110 52 95 48 M 120 70 Q 105 62 90 70" stroke="#008000" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M 120 70 L 123 105" stroke="#7A3E16" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Traditional Dhow boat -->
+                                <path d="M 80 80 Q 75 55 58 55 Q 75 70 78 95 Z" fill="#ffffff" stroke="#5d0c24" stroke-width="1.5"/>
+                                <path d="M 52 94 Q 75 106 102 96 L 98 102 Q 74 110 50 98 Z" fill="#6d1b24"/>
+                                <!-- Waves -->
+                                <path d="M 50 104 Q 75 114 110 103" stroke="#0099d8" stroke-width="2" fill="none"/>
+                                <path d="M 60 108 Q 85 118 120 107" stroke="#0099d8" stroke-width="2" fill="none"/>
+                                <!-- Crossed Scimitars / Swords -->
+                                <path d="M 52 145 Q 98 135 148 95" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path d="M 148 145 Q 102 135 52 95" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <circle cx="50" cy="147" r="4" fill="#fedc56"/>
+                                <circle cx="150" cy="147" r="4" fill="#fedc56"/>
+                                <!-- Text inscription -->
+                                <text x="100" y="32" font-size="14" font-weight="900" fill="#8A1538" text-anchor="middle" font-family="'Cairo', sans-serif">دَوْلَةُ قَطَر</text>
+                                <text x="100" y="172" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="'Cairo', sans-serif">وزارة التربية والتعليم والتعليم العالي</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/40">دولة قطر</span>
+                            <span class="text-xs text-blue-200">وزارة التربية والتعليم والتعليم العالي</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-400">
+                            مدرسة المثنى بن حارثة النموذجية للبنين
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-3 mt-1">
+                            <p class="text-sm text-cyan-200 flex items-center gap-1.5 font-medium">
+                                <i class="fas fa-chalkboard-teacher text-amber-400"></i>
+                                <span>المربية الفاضلة: <strong class="text-white text-base">عائدة المرابط</strong></span>
+                            </p>
+                            <!-- Class Selector Dropdown -->
+                            <div class="flex items-center gap-1.5 bg-blue-950/90 border border-amber-400/50 rounded-xl px-2.5 py-1">
+                                <i class="fas fa-users text-amber-400 text-xs"></i>
+                                <select id="classSelector" onchange="changeClass(this.value)" class="bg-transparent text-amber-300 font-bold text-xs sm:text-sm focus:outline-none cursor-pointer">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs / Mode Selector -->
+                <div class="flex items-center gap-2 bg-[#091542] p-1.5 rounded-2xl border border-blue-500/30">
+                    <button id="tabClassroomBtn" onclick="switchTab('classroom')" class="px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-lg shadow-amber-500/30">
+                        <i class="fas fa-award text-lg"></i>
+                        <span>لوحة النجوم والمكافآت</span>
+                    </button>
+                    <button id="tabManageBtn" onclick="switchTab('manage')" class="px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 text-blue-200 hover:text-white hover:bg-blue-900/40">
+                        <i class="fas fa-user-cog text-lg"></i>
+                        <span>إدارة التلاميذ</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        
+        <!-- SECTION 1: Classroom & Stars Board (Default View) -->
+        <section id="classroomSection" class="transition-opacity duration-300">
+            
+            <!-- Quick Stats & Action Toolbar -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 mb-6">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                    
+                    <!-- Search and Filter -->
+                    <div class="relative w-full lg:w-96">
+                        <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-cyan-400"></i>
+                        <input type="text" id="searchInput" oninput="filterStudents()" placeholder="ابحثي عن اسم تلميذ..." 
+                               class="w-full bg-[#0a1540]/80 text-white rounded-2xl pr-12 pl-4 py-3 border border-blue-400/30 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/40 transition placeholder-blue-300/50 text-sm">
+                    </div>
+
+                    <!-- Quick Summary Counters -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 w-full lg:w-auto">
+                        <div class="bg-blue-950/70 border border-blue-500/30 rounded-2xl px-4 py-2 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-cyan-300 flex items-center justify-center text-lg">
+                                <i class="fas fa-user-graduate"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs text-blue-300 font-semibold">إجمالي التلاميذ</p>
+                                <p id="totalStudentsCount" class="text-lg font-black text-white">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-950/40 border border-amber-500/30 rounded-2xl px-4 py-2 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                                <i class="fas fa-star"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs text-amber-300 font-semibold">مجموع النجوم الممنوحة</p>
+                                <p id="totalStarsCount" class="text-lg font-black text-amber-300">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Top Star / Champion of the Class -->
+                        <div class="bg-purple-950/50 border border-purple-500/30 rounded-2xl px-4 py-2 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-lg">
+                                <i class="fas fa-crown text-amber-300"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs text-purple-200 font-semibold">نجم الفصل المتميز</p>
+                                <p id="topStudentName" class="text-sm font-bold text-yellow-300 truncate max-w-[140px]">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra Interactive Tools -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="pickRandomStudent()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition transform active:scale-95" title="اختيار تلميذ عشوائي للإجابة">
+                            <i class="fas fa-dice text-amber-300 text-base"></i>
+                            <span class="hidden sm:inline">من يجيب؟ (عشوائي)</span>
+                        </button>
+                        <button onclick="resetAllStarsPrompt()" class="p-2.5 rounded-xl bg-rose-900/40 hover:bg-rose-900/70 border border-rose-500/40 text-rose-300 hover:text-rose-100 transition" title="تصفير نجوم اليوم">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Students Grid -->
+            <div id="studentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Dynamically populated student cards -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="noResultsMessage" class="hidden text-center py-16">
+                <i class="fas fa-search text-5xl text-blue-400/40 mb-3 block"></i>
+                <h3 class="text-xl font-bold text-white">لم يتم العثور على تلميذ بهذا الاسم!</h3>
+                <p class="text-blue-300 text-sm mt-1">تأكدي من صحة الاسم في مربع البحث أو أضيفيه من قسم إدارة التلاميذ.</p>
+            </div>
+        </section>
+
+        <section id="manageSection" class="hidden transition-opacity duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left / Add Single or Bulk Students Form -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Single Add Card -->
+                    <div class="glass-panel rounded-3xl p-6">
+                        <h2 class="text-xl font-bold text-amber-300 mb-4 flex items-center gap-2">
+                            <i class="fas fa-user-plus text-amber-400"></i>
+                            إضافة تلميذ جديد
+                        </h2>
+                        <form id="addStudentForm" onsubmit="handleAddStudent(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-blue-200 mb-1.5">اسم التلميذ الثلاثي أو الرباعي</label>
+                                <input type="text" id="newStudentName" required placeholder="مثال: أحمد محمد إبراهيم يوسف"
+                                       class="w-full bg-[#0a1540] text-white rounded-xl px-4 py-3 border border-blue-400/40 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black shadow-lg shadow-amber-500/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fas fa-plus-circle text-lg"></i>
+                                إضافة إلى القائمة
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Bulk Add / Paste Card -->
+                    <div class="glass-panel rounded-3xl p-6">
+                        <h3 class="text-lg font-bold text-cyan-300 mb-2 flex items-center gap-2">
+                            <i class="fas fa-file-import text-cyan-400"></i>
+                            إضافة جماعية سريعة (سطر لكل اسم)
+                        </h3>
+                        <p class="text-xs text-blue-300/80 mb-3">يمكنكِ نسخ قائمة أسماء ولصقها هنا مباشرة، بحيث يكون كل اسم في سطر جديد.</p>
+                        <textarea id="bulkNamesInput" rows="4" placeholder="اسم التلميذ الأول&#10;اسم التلميذ الثاني&#10;اسم التلميذ الثالث..."
+                                  class="w-full bg-[#0a1540] text-white rounded-xl p-3 border border-blue-400/40 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 text-sm"></textarea>
+                        <button onclick="handleBulkAdd()" class="w-full mt-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition flex items-center justify-center gap-2">
+                            <i class="fas fa-users"></i>
+                            إضافة المجموعة دفعة واحدة
+                        </button>
+                    </div>
+
+                    <!-- Reset to Official List -->
+                    <div class="glass-panel rounded-3xl p-5 border-rose-500/30">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-rose-300 text-sm">استعادة القائمة الأصلية للشعبة</h4>
+                                <p class="text-xs text-blue-200/70">إعادة تعيين القائمة وتنزيل الأسماء الرسمية المرفقة من ملف الإكسل.</p>
+                            </div>
+                            <button onclick="restoreOriginalListPrompt()" class="px-3.5 py-2 rounded-xl bg-rose-600/30 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/50 text-xs font-bold transition">
+                                استعادة الأصل
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right / Editable Table of Students -->
+                <div class="lg:col-span-7">
+                    <div class="glass-panel rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                                    <i class="fas fa-tasks text-blue-400"></i>
+                                    قائمة التلاميذ المسجلين (<span id="manageCount">0</span>)
+                                </h2>
+                                <p class="text-xs text-blue-300">يمكنكِ تعديل الأسماء مباشرة أو حذف أي اسم من الفصل.</p>
+                            </div>
+                            <button onclick="copyStudentsList()" class="px-3 py-1.5 rounded-xl bg-blue-900/60 hover:bg-blue-800 text-cyan-200 text-xs font-bold border border-blue-400/30 flex items-center gap-1.5 transition">
+                                <i class="fas fa-copy"></i>
+                                نسخ كل الأسماء
+                            </button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto max-h-[580px] rounded-2xl border border-blue-500/20">
+                            <table class="w-full text-right text-sm">
+                                <thead class="bg-[#0b1747] text-blue-200 font-bold sticky top-0 z-10 border-b border-blue-500/30">
+                                    <tr>
+                                        <th class="py-3 px-4 w-12 text-center">#</th>
+                                        <th class="py-3 px-4">اسم التلميذ</th>
+                                        <th class="py-3 px-3 text-center w-24">النجوم</th>
+                                        <th class="py-3 px-4 text-center w-28">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="manageTableBody" class="divide-y divide-blue-500/20 bg-[#070e30]/60">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Random Student Picker Modal -->
+    <div id="pickerModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl p-8 max-w-md w-full text-center border-2 border-amber-400/60 shadow-2xl relative animate-star-pop">
+            <button onclick="closePickerModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 text-slate-900 flex items-center justify-center text-4xl mb-4 shadow-lg shadow-amber-400/30">
+                <i class="fas fa-star"></i>
+            </div>
+            <h3 class="text-xl font-bold text-cyan-300 mb-1">حان دور البطل للإجابة!</h3>
+            <p class="text-xs text-blue-200 mb-6">اختيار عشوائي عادل لتحفيز المشاركة الصفية</p>
+
+            <div id="pickerSlot" class="bg-[#0a1545] border-2 border-dashed border-amber-400/60 rounded-2xl py-6 px-4 my-4">
+                <p id="pickerResultName" class="text-2xl font-black text-amber-300">جارٍ الاختيار...</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 mt-6">
+                <button id="rewardSelectedBtn" onclick="rewardPickedStudent()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black flex items-center gap-2 shadow-lg transition active:scale-95">
+                    <i class="fas fa-star"></i>
+                    مكافأة بنجمة (+1)
+                </button>
+                <button onclick="pickRandomStudent()" class="px-4 py-2.5 rounded-xl bg-blue-600/40 hover:bg-blue-600 text-white font-bold transition">
+                    اختيار آخر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Name Modal -->
+    <div id="editModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-right border border-blue-400/50">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fas fa-edit text-amber-400"></i>
+                تعديل اسم التلميذ
+            </h3>
+            <input type="hidden" id="editStudentId">
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-blue-200 mb-2">اسم التلميذ</label>
+                <input type="text" id="editStudentNameInput" class="w-full bg-[#0a1540] text-white rounded-xl px-4 py-3 border border-blue-400/40 focus:outline-none focus:border-amber-400">
+            </div>
+            <div class="flex items-center justify-end gap-2">
+                <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold">إلغاء</button>
+                <button onclick="saveStudentEdit()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black">حفظ التعديل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div id="toastInner" class="px-6 py-3 rounded-2xl bg-amber-500 text-slate-950 font-bold shadow-2xl flex items-center gap-3 border border-amber-300">
+            <i id="toastIcon" class="fas fa-check-circle text-lg"></i>
+            <span id="toastText">رسالة التنبيه</span>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playStarSound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + (i * 0.08));
+                    
+                    gain.gain.setValueAtTime(0, now + (i * 0.08));
+                    gain.gain.linearRampToValueAtTime(0.25, now + (i * 0.08) + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.08) + 0.4);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(now + (i * 0.08));
+                    osc.stop(now + (i * 0.08) + 0.45);
+                });
+            } catch (e) {
+                console.log("Audio not allowed yet:", e);
+            }
+        }
+
+        function playDeductSound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const notes = [440, 349.23];
+                
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (i * 0.12));
+                    
+                    gain.gain.setValueAtTime(0.2, now + (i * 0.12));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.12) + 0.3);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(now + (i * 0.12));
+                    osc.stop(now + (i * 0.12) + 0.32);
+                });
+            } catch (e) {
+                console.log("Audio deduct error:", e);
+            }
+        }
+
+        function playWinnerFanfare() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                
+                chord.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.95);
+                });
+            } catch (e) {
+                console.log("Fanfare sound error:", e);
+            }
+        }
+    </script>
+
+    <script>
+        // All 26 classes extracted from _قوائم الطلاب للعام الأكاديمي 26-27.xlsx
+        const classesDatabase = {"الصف الأول 1 (01-1)": ["أحمد جاد", "أحمد سلامه", "ابراهيم القحطانى", "ادريس عوض", "ادم محمدعلى", "الجيلاني حسن", "ثمامه فاروقي", "خالد أحمد", "زيد الاطرش", "سالم الفراج", "سامر سليم", "سعيد المرى", "سلطان عبدالباقي", "عبد ابراهيم", "عبدالرحمن الكربى", "عبدالرحمن الفهيده", "عبدالعزيز فهد", "عبدالله المرى", "عبدالله رعفيت", "عفان شير", "علي الشرقى", "علي الكربي", "عمرو علي", "غيث عبدالكريم", "متعب النابت", "نادر حامد", "ناصر الدوسرى", "هومان ابراهيميان", "يوسف نبراى"], "الصف الأول 2 (01-2)": ["احمد عبدالقادر", "احمد الله", "الصادق عبدالله", "ايوب يوسف", "تميم حريزي", "جابر الحوثري", "حمد عبدالامين", "خليفه سراج", "سعد الكثيرى", "شايع المرى", "شخبوط المرى", "عبدالعزيز الرياشى", "عبدالقادر مزيد", "عبدالله المرى", "على عبدالصمد", "علي احمد", "غيث الشريف", "فهد انديله", "ليث الخواجا", "متعب المسعد", "محمد المرى", "محمد الخلف", "محمد الدراخ", "مصعب طياره", "نايف العبيدي", "نواف عمران", "نوح عامر", "يامن عبدالنور", "يزن محمد", "يوسف جاسكى"], "الصف الأول 3 (01-3)": ["آسر محمد", "حسنين خان", "حمد المسعد", "حمد هوتى", "حمزه اوغويلار", "خضر ماجد", "خليفه اقبال", "سعيد المرى", "صالح المرى", "صالح المرى", "عبدالرحمن اغا", "عبدالله المرى", "عبدالمنعم الحصرية", "عمر اسفداي", "عمر سليمان", "عمر خليفه", "عبدالعزيز المرى", "عيدالرحمن خان", "فهد الله", "محمد عبدالله", "محمد حسن", "محمد الحجوري", "محمد المرى", "محمد هوتى", "محمد فهد", "محمد الرمضان", "محمد فتيان", "محمود الحصرية", "معاذ احمد", "يونس ابراهيم"], "الصف الأول 4 (01-4)": ["أنس أحمد", "احمد علو", "البراء خضير", "الشيخ الطاهر", "ايمن نوراحمد", "تاج الصديق", "تميم البكار", "جابر المرى", "خالد العضيبه", "خالد الحمد", "خالد الجبلي", "زبير الله", "زيد زعيمن", "سالم المرى", "شهم قناص", "طلال جاسم", "عبدالله المرى", "علي قاسم", "عمر حسين", "غسان الفاتح", "قصي عثمان", "محمد حمد", "محمد رمضاني", "محمود عبداللطيف", "مسعود ابوشريده", "ناصر المرى", "نايف نادر", "يعقوب جاسم"], "الصف الأول التربية الخاصة (01-ESE)": ["بندر المرى", "سعيد خان", "عبدالرحمن حفيظ", "محمد محمد"], "الصف الثاني 1 (02-1)": ["أحمد الجوهري", "تميم الدين", "حمد عبدالرحمن", "راشد انديله", "سالم العبيدى", "سعد المرى", "عبدالله وداد", "علي المرى", "علي عبدالرحمن", "عمر عيسى", "فارس البدور", "قيس العمري", "ماجد الشمري", "محمد المرى", "محمد بخش", "محمد عمير", "ناصر الخيارين"], "الصف الثاني 2 (02-2)": ["احمد رحيم", "جاسم المرى", "حذيفة حسناوي", "حمد المرى", "حمد الكثيرى", "حمد الشرقى", "خالد المسيمي", "خلفان سامر", "راشد المرى", "راشد المرى", "زبن المرى", "سعود الرويس", "عبد الصليبي", "عبدالله نواز", "مجد الأنصاري", "محمد على", "محمد دويكات", "يوسف قايد"], "الصف الثاني 3 (02-3)": ["اسماعيل جريدة", "ايهم مزعل", "تميم بلوش", "جاسم انس", "جاسم المري", "حمد المرى", "حمد فقيرى", "حمد المري", "عبدالرحمن خان", "عبدالرحمن الحيدري", "عبدالهادي المرى", "علي محجوب", "عمر السالم", "فهد الجماعي", "مالك الكاطع", "مبارك الغرينيق", "محمد المرى", "محمود ابوعلي"], "الصف الثاني 4 (02-4)": ["احمد الحميري", "احمد كليسلي", "احمد عبدالعال", "ازلان شير", "الياس المري", "بشير عبدالله", "تركي ابوهلاله", "تميم خالد", "جابر ميروجاي", "حازم الفنتش", "سعيد عفيفه", "عبدالرحمن عويس", "عبدالرحمن جعفر", "عبدالرحمن عثمان", "على احمد", "عمر الحمادى", "محمد عبدالعال", "ناصر المرى"], "الصف الثاني 5 (02-5)": ["آدم مفتاح", "احمد علي", "تميم الكربى", "تيم علي", "خالد دين", "خليفة اصغر", "زين ابوالعلا", "سعد خان", "سعيد المرى", "سليمان على", "سند رجا", "كرم الخطاطبه", "كريم بابكر", "ماهر الضو", "محمد البخيت", "محمد المرى", "محمد خان", "مهيب محمد"], "الصف الثاني 6 (02-6)": ["حازم الثامر", "راشد المرى", "صالح المرى", "طالب المري", "عبدالحق بوشامة", "عبدالعزيز قاسم", "علي العذبه", "غانم طارق", "فيصل ادم", "مبارك النابت", "محمد الرحمان", "محمد زاده", "مردف القاشوطى", "ناصر يوسف", "هشام الهتيمي", "وليد محمد", "يوسف الحمصي"], "الصف الثاني التربية الخاصة (02-ESE)": ["محمد علا", "محمد عثمان", "نايف هليل"], "الصف الثالث 1 (03-1)": ["احمد حسين", "ادم محمد", "تميم الوكيل", "تميم انيس", "تميم سليمان", "تميم اورا", "جباره المرى", "حمزة محمد", "ذيبان لبدان", "راشد المري", "عبد الموسى", "عبدالله المرى", "عبدالله محمد", "عمرو محمد", "فراس بدري", "ليث النعال", "محمد المرى", "محمد متولي", "محمد عبدالمنعم", "محمد المرى", "معاذ مرسى", "ياسين مسعود", "يزيد حمدان"], "الصف الثالث 2 (03-2)": ["أسامه التميمي", "اياد دسوقي", "بلال الحارث", "تميم راحت", "تيسير اميطر", "تيم المسيمي", "جابر المرى", "حسن عبدالباقى", "حسين عبدالمجيد", "حمد محمد", "خالد الفاتح", "خليفة خان", "ريان طالب", "سعيد المرى", "طالب المرى", "عبدالعزيز المرى", "علي المرى", "عمر الشهاب", "فارس صابر", "محمد كريم", "مصطفى محمد", "هيثم مزعل", "ورد درويش"], "الصف الثالث 3 (03-3)": ["ابراهيم الفقهاء", "ابراهيم عيسى", "احمد محمد", "ارحم نور", "الخضر احمد", "تميم بسيونى", "جابر المرى", "جواد عبدالوهاب", "حمد المري", "حمزه ابوالعلا", "زيد السلوم", "عبد فرج", "عبدالله الخليوي", "على صيام", "عيسى جاسم", "مالك محمد", "محمد النجار", "محمد الجاسم", "محمد المرى", "محمد عبدالفتاح", "محمود عمر", "معاذ الياس", "معتصم الديك"], "الصف الثالث 4 (03-4)": ["أنس الجوهرى", "البراء عطاالمنان", "الرشيد الحسن", "اوس شنب", "اوليار حيدر", "ثامر المرى", "حذيفة ازكان", "حمد المرى", "حمدخان زمان", "خالد العذبه", "سعد الشلال", "سعيد البخيت", "عبدالله خلف", "علي المري", "فهد محمد", "فيصل الخولي", "محمد بكار", "محمد الصليبي", "محمد قصي", "معاذ عرفان", "ناصر بازهير", "ناصر اسماعيل", "نايف يوسف", "ورد امين", "يزيد البدور"], "الصف الثالث 5 (03-5)": ["الوليد لوكه", "ايان عزيز", "جاسم عبدالعزيز", "حسام الحسين", "حمد الراشدى", "حمزه سيوم", "دانى سرميني", "راشد اكل", "صالح عثمان", "صالح المرى", "عبدالله احمد", "عمر الجاسم", "مبارك الحبابى", "محمد العلى", "محمد فاروق", "محمد الدوسرى", "محمد ميوا", "محمد زروق", "محمد العلي", "محمدبكر السلوم", "نايف القريم", "وسام هاجر"], "الصف الثالث 6 (03-6)": ["ابو خان", "احمد حسن", "ادم عبدالرحمن", "اسماعيل كريف", "الطيب عثمان", "جابر المرى", "جاسم بدر", "حاتم الصايغ", "حمد جياش", "خالد العبيدى", "خالد حزام", "خالد ذياب", "راشد المري", "راشد الغرينيق", "زياد روزن", "زيد المرى", "سعيد الخشف", "عبدالعزيز الصعاق", "مالك رسلان", "محمد بوقنة", "ناصر كندوشى", "يزن محمد"], "الصف الثالث 7 (03-7)": ["احمد خان", "ادهم المقداد", "المجد خضير", "تميم فقيري", "تيم العال", "جاد جاد", "حسن ابراهيم", "حمد المرى", "سعود المرى", "سعيد المسعد", "سليم زغلول", "سند سلامه", "صالح المرى", "صالح المري", "عامر ابراهيم", "عبد صديق", "عبدالرحمن عثمان", "علي الحسين", "محمد الشال", "محمد المهري", "مزمل اسماعيل", "منير الكربي", "مهيلم يوسف", "ناصر مقارح", "ياسين عبدربه", "يحيى ابوالعطا"], "الصف الثالث التربية الخاصة (03-ESE)": ["تميم انور", "سالم المرى", "سعد المرى", "سعيد المرى", "عمر عبدالله", "عمر ناصر"], "الصف الرابع 1 (04-1)": ["جابر المرى", "حسن فحاس", "حمد غلام", "حمد المرى", "راشد المرى", "راشد المري", "سالم المرى", "سعيد المرى", "سيفول حسن", "عايض المرى", "عبد ناصر", "عبدالله المرى", "علي الشنجل", "علي المرى", "فهد شهزاد", "محمد المرى", "محمد المرى", "محمد المرى", "محمد الفرج", "محمد المرى", "ياسر الكثيرى", "يوسف عبدالغني"], "الصف الرابع 2 (04-2)": ["جابر المرى", "حاتم رعفيت", "حمد النابت", "حمد المرى", "حمد القاشوطى", "حمدان المرى", "راشد الفراج", "عبدالله المرى", "عبدالله المرى", "عبدالله قاسم", "علي زاهد", "فهد الخليفه", "محمد الشاوي", "محمد المرى", "محمد شاجع", "محمد المرى", "محمد الكثيرى", "مسعود المرى", "ناصر المرى", "نايف حمد", "هادي المرى", "يوسف عبدالمجيد"], "الصف الرابع 3 (04-3)": ["ابراهيم عبدالله", "أحمد الكثيرى", "المثنى الصرايره", "اليمان خضير", "بابا نواز", "جابر النابت", "حازم عطيه", "حمد الغضيض", "حمد المري", "سعيد المرى", "سلطان المرى", "عبدالله الحديدي", "علي المرى", "علي الغرينيق", "علي خان", "علي المرى", "عمر مصطفى", "فريد محمد", "محمد الشمري", "محمد زروق", "محمد المرى", "ناصر الله"], "الصف الرابع 4 (04-4)": ["أبوقتاده عبدالباري", "انس بوقنة", "ايمن باريش", "تميم السليطى", "جاسم المرى", "حمد المرى", "حمد الجابرى", "سالم المرى", "سالم وليد", "شاكر البرقوني", "صالح النابت", "عبدالقادر السلامه", "فرج المرى", "مبارك المرى", "محمد البوتاوي", "محمد الملهيه", "محمد العبيدى", "مشاري مهباش", "مشاري الفنتوخ", "يزن يوسف", "يوسف على"], "الصف الرابع 5 (04-5)": ["احمد الكبع", "ادم الخطابي", "الحميدي القرح", "أمير الابراهيم", "بدر المرى", "تميم المرى", "تميم المري", "ثامر الشمري", "خليل حسن", "ذياب المرى", "سعيد المريزيق", "شهم سلامه", "عبدالرحمن سليمان", "عبدالله المرى", "عمر المري", "عيسى خان", "محمد الخليوي", "محمد الطاهر", "محمد خان", "محمد العبيدى", "مشهور المرى", "نواف المرى", "يوسف خليفي"], "الصف الرابع التربية الخاصة (04-ESE)": ["حزام انديله", "حمد العذبه", "عبدالله المري", "عبدالله صالح", "عبدالله الكنعان", "عزم المرى", "علي نواز", "عيسى خان", "مبارك المرى", "مبارك مشعاب", "نواف الهاجري"]};
+
+        // Active State in Memory
+        let allClassesState = {};
+        let currentClassKey = Object.keys(classesDatabase)[0];
+        let students = [];
+        let currentlyPickedId = null;
+
+        function populateClassSelector() {
+            const selector = document.getElementById('classSelector');
+            selector.innerHTML = Object.keys(classesDatabase).map(key => 
+                `<option value="${escapeHtml(key)}" class="bg-[#070e33] text-white">${escapeHtml(key)}</option>`
+            ).join('');
+            selector.value = currentClassKey;
+        }
+
+        function changeClass(classKey) {
+            currentClassKey = classKey;
+            if (!allClassesState[classKey]) {
+                allClassesState[classKey] = classesDatabase[classKey].map((name, index) => ({
+                    id: Date.now() + '-' + index + '-' + Math.random().toString(36).substr(2, 4),
+                    name: name.trim(),
+                    stars: 0
+                }));
+            }
+            students = allClassesState[classKey];
+            document.getElementById('searchInput').value = '';
+            renderAll();
+            showToast(`تم الانتقال إلى: ${classKey}`, 'info');
+        }
+
+        function initData() {
+            populateClassSelector();
+            Object.keys(classesDatabase).forEach(key => {
+                allClassesState[key] = classesDatabase[key].map((name, index) => ({
+                    id: Date.now() + '-' + index + '-' + Math.random().toString(36).substr(2, 4),
+                    name: name.trim(),
+                    stars: 0
+                }));
+            });
+            students = allClassesState[currentClassKey];
+            renderAll();
+        }
+
+        function renderAll() {
+            renderClassroomCards(students);
+            renderManageTable(students);
+            updateGlobalStats();
+        }
+
+        // Render Cards in Section 1
+        function renderClassroomCards(list) {
+            const container = document.getElementById('studentsGrid');
+            const noResults = document.getElementById('noResultsMessage');
+            
+            if (list.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            container.innerHTML = list.map(student => {
+                const starsCount = student.stars || 0;
+                let starsVisual = '';
+                if (starsCount <= 5) {
+                    starsVisual = Array.from({length: starsCount}).map(() => 
+                        `<i class="fas fa-star text-amber-400 text-sm animate-star-pop"></i>`
+                    ).join(' ');
+                } else {
+                    starsVisual = `
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <i class="fas fa-star text-base"></i>
+                            <span class="font-black text-sm">${starsCount}</span>
+                        </div>
+                    `;
+                }
+
+                return `
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden group border border-blue-400/25">
+                    ${starsCount >= 5 ? `
+                        <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-600 rotate-45 flex items-end justify-center pb-1 text-slate-950 font-black text-[10px] shadow-sm">
+                            <i class="fas fa-crown text-slate-900 -rotate-45"></i>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-cyan-500 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 text-sm shrink-0">
+                                ${student.name.charAt(0)}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base leading-snug group-hover:text-amber-300 transition-colors">
+                                    ${escapeHtml(student.name)}
+                                </h3>
+                                <div class="flex items-center gap-1.5 mt-1 min-h-[20px]">
+                                    ${starsVisual || '<span class="text-xs text-blue-300/40">بانتظار المشاركة الأولى</span>'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons: +1 Star, -1 Star -->
+                    <div class="mt-2 pt-3 border-t border-blue-500/20 flex items-center justify-between gap-2">
+                        <div class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-950/80 text-cyan-300 border border-cyan-500/30">
+                            <span>الرصيد:</span>
+                            <span class="font-black text-amber-300 text-sm mr-1">${starsCount}</span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <!-- Minus Button -->
+                            <button onclick="decrementStar('${student.id}')" 
+                                    class="w-9 h-9 rounded-xl bg-blue-900/60 hover:bg-rose-900/60 text-blue-200 hover:text-rose-200 border border-blue-500/30 hover:border-rose-500/40 flex items-center justify-center text-sm font-bold transition active:scale-90"
+                                    title="إنقاص نجمة">
+                                <i class="fas fa-minus"></i>
+                            </button>
+
+                            <!-- Plus Star Button -->
+                            <button onclick="incrementStar('${student.id}')" 
+                                    class="px-3.5 h-9 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black flex items-center gap-1.5 shadow-md shadow-amber-500/30 transition transform active:scale-90"
+                                    title="إضافة نجمة ومكافأة">
+                                <i class="fas fa-star text-slate-900"></i>
+                                <span class="text-sm font-bold">+1</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderManageTable(list) {
+            const tbody = document.getElementById('manageTableBody');
+            document.getElementById('manageCount').innerText = list.length;
+
+            tbody.innerHTML = list.map((st, idx) => `
+                <tr class="hover:bg-blue-900/30 transition-colors">
+                    <td class="py-3 px-4 text-center font-bold text-blue-300/70">${idx + 1}</td>
+                    <td class="py-3 px-4 font-semibold text-white">
+                        <div class="flex items-center gap-2">
+                            <span>${escapeHtml(st.name)}</span>
+                            ${st.stars > 0 ? `<span class="text-xs text-amber-400">★ ${st.stars}</span>` : ''}
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                            ${st.stars}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="openEditModal('${st.id}')" class="p-2 rounded-lg bg-blue-800/50 hover:bg-blue-700 text-cyan-200 hover:text-white transition" title="تعديل الاسم">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteStudent('${st.id}')" class="p-2 rounded-lg bg-rose-900/40 hover:bg-rose-700 text-rose-300 hover:text-white transition" title="حذف">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateGlobalStats() {
+            document.getElementById('totalStudentsCount').innerText = students.length;
+            
+            const totalStars = students.reduce((acc, curr) => acc + (curr.stars || 0), 0);
+            document.getElementById('totalStarsCount').innerText = totalStars;
+
+            if (students.length > 0) {
+                const sorted = [...students].sort((a, b) => b.stars - a.stars);
+                if (sorted[0].stars > 0) {
+                    document.getElementById('topStudentName').innerText = `${sorted[0].name} (${sorted[0].stars} ★)`;
+                } else {
+                    document.getElementById('topStudentName').innerText = "لم تبدأ بعد";
+                }
+            } else {
+                document.getElementById('topStudentName').innerText = "--";
+            }
+        }
+
+        function incrementStar(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            student.stars = (student.stars || 0) + 1;
+            playStarSound();
+            showToast(`أحسنت يا ${student.name}! +1 نجمة 🌟`, 'success');
+            renderAll();
+        }
+
+        function decrementStar(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            if (student.stars > 0) {
+                student.stars -= 1;
+                playDeductSound();
+                showToast(`تم إنقاص نجمة من ${student.name}`, 'warning');
+                renderAll();
+            } else {
+                showToast(`رصيد ${student.name} هو 0 نجوم حالياً`, 'info');
+            }
+        }
+
+        function filterStudents() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                renderClassroomCards(students);
+                return;
+            }
+            const filtered = students.filter(s => s.name.toLowerCase().includes(query));
+            renderClassroomCards(filtered);
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const input = document.getElementById('newStudentName');
+            const name = input.value.trim();
+            if (!name) return;
+
+            students.push({
+                id: Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+                name: name,
+                stars: 0
+            });
+
+            input.value = '';
+            showToast(`تمت إضافة التلميذ: ${name} بنجاح`, 'success');
+            renderAll();
+        }
+
+        function handleBulkAdd() {
+            const textarea = document.getElementById('bulkNamesInput');
+            const lines = textarea.value.split('\n')
+                                        .map(l => l.trim())
+                                        .filter(l => l.length > 0);
+
+            if (lines.length === 0) {
+                showToast('يرجى كتابة أو لصق أسماء أولاً', 'info');
+                return;
+            }
+
+            lines.forEach((name, i) => {
+                students.push({
+                    id: Date.now() + '-' + i + '-' + Math.random().toString(36).substr(2, 4),
+                    name: name,
+                    stars: 0
+                });
+            });
+
+            textarea.value = '';
+            showToast(`تمت إضافة ${lines.length} تلميذ بنجاح!`, 'success');
+            renderAll();
+        }
+
+        function deleteStudent(id) {
+            const student = students.find(s => s.id === id);
+            const name = student ? student.name : '';
+            allClassesState[currentClassKey] = students.filter(s => s.id !== id);
+            students = allClassesState[currentClassKey];
+            showToast(`تم حذف التلميذ ${name}`, 'warning');
+            renderAll();
+        }
+
+        function openEditModal(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            document.getElementById('editStudentId').value = id;
+            document.getElementById('editStudentNameInput').value = student.name;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
+        function saveStudentEdit() {
+            const id = document.getElementById('editStudentId').value;
+            const newName = document.getElementById('editStudentNameInput').value.trim();
+            if (!newName) return;
+
+            const student = students.find(s => s.id === id);
+            if (student) {
+                student.name = newName;
+                showToast('تم تعديل الاسم بنجاح', 'success');
+                renderAll();
+            }
+            closeEditModal();
+        }
+
+        function copyStudentsList() {
+            const text = students.map((s, idx) => `${idx + 1}. ${s.name} (${s.stars} نجمة)`).join('\n');
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('تم نسخ القائمة إلى الحافظة!', 'success');
+        }
+
+        function restoreOriginalListPrompt() {
+            allClassesState[currentClassKey] = classesDatabase[currentClassKey].map((name, index) => ({
+                id: Date.now() + '-' + index + '-' + Math.random().toString(36).substr(2, 4),
+                name: name.trim(),
+                stars: 0
+            }));
+            students = allClassesState[currentClassKey];
+            renderAll();
+            showToast('تمت استعادة القائمة الرسمية للشعبة وتصفير النجوم', 'info');
+        }
+
+        function resetAllStarsPrompt() {
+            students.forEach(s => s.stars = 0);
+            showToast('تم تصفير جميع النجوم لبدء حصة جديدة!', 'info');
+            renderAll();
+        }
+
+        let pickerInterval = null;
+
+        function pickRandomStudent() {
+            if (students.length === 0) {
+                showToast('لا يوجد تلاميذ في القائمة!', 'warning');
+                return;
+            }
+
+            const modal = document.getElementById('pickerModal');
+            const resultElem = document.getElementById('pickerResultName');
+            modal.classList.remove('hidden');
+
+            let counter = 0;
+            clearInterval(pickerInterval);
+
+            pickerInterval = setInterval(() => {
+                const randomIdx = Math.floor(Math.random() * students.length);
+                resultElem.innerText = students[randomIdx].name;
+                counter++;
+
+                if (counter > 18) {
+                    clearInterval(pickerInterval);
+                    const finalStudent = students[Math.floor(Math.random() * students.length)];
+                    currentlyPickedId = finalStudent.id;
+                    resultElem.innerText = finalStudent.name;
+                    playWinnerFanfare();
+                }
+            }, 70);
+        }
+
+        function closePickerModal() {
+            clearInterval(pickerInterval);
+            document.getElementById('pickerModal').classList.add('hidden');
+        }
+
+        function rewardPickedStudent() {
+            if (currentlyPickedId) {
+                incrementStar(currentlyPickedId);
+                closePickerModal();
+            }
+        }
+
+        function switchTab(tab) {
+            const classroomSec = document.getElementById('classroomSection');
+            const manageSec = document.getElementById('manageSection');
+            const tabClassBtn = document.getElementById('tabClassroomBtn');
+            const tabManageBtn = document.getElementById('tabManageBtn');
+
+            if (tab === 'classroom') {
+                classroomSec.classList.remove('hidden');
+                manageSec.classList.add('hidden');
+
+                tabClassBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-lg shadow-amber-500/30";
+                tabManageBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 text-blue-200 hover:text-white hover:bg-blue-900/40";
+            } else {
+                classroomSec.classList.add('hidden');
+                manageSec.classList.remove('hidden');
+
+                tabManageBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30";
+                tabClassBtn.className = "px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 text-blue-200 hover:text-white hover:bg-blue-900/40";
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(text, type = 'info') {
+            const toast = document.getElementById('toastMessage');
+            const toastInner = document.getElementById('toastInner');
+            const toastText = document.getElementById('toastText');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastText.innerText = text;
+
+            if (type === 'success') {
+                toastInner.className = "px-6 py-3 rounded-2xl bg-amber-400 text-slate-950 font-black shadow-2xl flex items-center gap-3 border border-yellow-300";
+                toastIcon.className = "fas fa-star text-lg";
+            } else if (type === 'warning') {
+                toastInner.className = "px-6 py-3 rounded-2xl bg-rose-600 text-white font-bold shadow-2xl flex items-center gap-3 border border-rose-400";
+                toastIcon.className = "fas fa-exclamation-circle text-lg";
+            } else {
+                toastInner.className = "px-6 py-3 rounded-2xl bg-cyan-600 text-white font-bold shadow-2xl flex items-center gap-3 border border-cyan-400";
+                toastIcon.className = "fas fa-info-circle text-lg";
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        window.onload = function () {
+            initData();
+        };
+    </script>
+</body>
+</html>
